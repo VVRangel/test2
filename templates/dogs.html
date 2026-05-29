@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Собаки</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #f0f0f0, #e6e6ff);
+            padding: 20px;
+            margin: 0;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            width: 250px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .comments-container {
+            max-width: 700px;
+            margin: 50px auto 20px;
+        }
+
+        .comment {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .comment-name {
+            font-weight: bold;
+        }
+
+        .comment-time {
+            font-size: 12px;
+            color: gray;
+        }
+
+        .comment-text {
+            margin-top: 5px;
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        input, textarea {
+            width: 95%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        textarea {
+            height: 80px;
+            resize: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #ff9800;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e68900;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🐶 Собаки</h1>
+
+<div class="gallery">
+    <div class="card">
+        <img src="https://d3544la1u8djza.cloudfront.net/APHI/Blog/2023/September/small-breeds-hero.jpg">
+        <h3>Шарик</h3>
+    </div>
+
+    <div class="card">
+        <img src="https://www.cdc.gov/healthy-pets/media/images/2024/04/GettyImages-598175960-cute-dog-headshot.jpg">
+        <h3>Бобик</h3>
+    </div>
+
+    <div class="card">
+        <img src="https://people.com/thmb/5uLym456xzuJ5MwbPIdTJiyGoSE=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(904x0:906x2)/pug-1-0d4c0f988e3d421ca4954917b1450664.jpg">
+        <h3>Жучка</h3>
+    </div>
+</div>
+
+<!-- 💬 COMMENTS -->
+<div class="comments-container">
+    <h2 style="text-align:center">💬 Comments</h2>
+
+    {% for comment in comments %}
+        <div class="comment">
+            <div class="comment-name">
+                {{ comment.name }}
+                <span class="comment-time">• {{ comment.created_at }}</span>
+            </div>
+            <div class="comment-text">
+                {{ comment.comment }}
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<!-- 📝 FORM -->
+<div class="form-container">
+    <h2>Leave a Comment</h2>
+
+    <form id="commentForm">
+        <input type="text" name="name" placeholder="Your name" required maxlength="50">
+        <textarea name="comment" placeholder="Your comment" required maxlength="500"></textarea>
+        <button type="submit">Post Comment</button>
+    </form>
+</div>
+
+<script>
+document.getElementById("commentForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(this);
+
+    await fetch(window.location.pathname, {
+        method: "POST",
+        body: formData
+    });
+
+    location.reload();
+});
+</script>
+
+<form method="POST">
+    <input type="text" name="name" required maxlength="50">
+    <textarea name="comment" required maxlength="500"></textarea>
+    <button type="submit">Post Comment</button>
+</form>
+
+
+
+</body>
+</html>
